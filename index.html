@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigeria PAYE Calculator 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --surface-elevated: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --border-color: #e5e7eb;
+            --border-focus: #3b82f6;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--background-color);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 80px;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.025em;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .header .badge {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        .input-section, .results-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-control {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            padding: 0.875rem 1rem;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .form-control:focus {
+            background: var(--surface-color);
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .form-text {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+            border-color: #1e40af;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--background-color);
+            border-color: var(--text-secondary);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .result-card {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .result-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .result-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .result-description {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .breakdown-section {
+            margin-top: 2rem;
+        }
+
+        .breakdown-step {
+            background: var(--background-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .breakdown-step:hover {
+            background: var(--surface-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .breakdown-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.125rem;
+        }
+
+        .breakdown-formula {
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 0.75rem 0;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .info-tooltip {
+            cursor: help;
+            color: var(--text-muted);
+            margin-left: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .info-tooltip:hover {
+            color: var(--primary-color);
+        }
+
+        .how-it-works {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .how-it-works h4 {
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .how-it-works p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .how-it-works ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .how-it-works li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            background: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: #059669;
+            border-color: #059669;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .count-up {
+            animation: countUp 0.8s ease-out;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tax-band {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 0.75rem 0;
+            transition: all 0.2s ease;
+        }
+
+        .tax-band:hover {
+            background: var(--surface-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tax-band-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .tax-band-amount {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.25rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .result-value {
+                font-size: 1.75rem;
+            }
+
+            .breakdown-step {
+                padding: 1rem;
+            }
+
+            .breakdown-formula {
+                padding: 0.75rem;
+                font-size: 0.8rem;
+            }
+
+            .theme-toggle {
+                padding: 0.375rem 0.5rem;
+                font-size: 0.8rem;
+                width: 150px;
+                gap: 0.375rem;
+            }
+
+            .theme-toggle {
+                position: static !important;
+                margin: 1rem auto 0 auto;
+            }
+
+            .theme-toggle span {
+                font-size: 0.75rem;
+                min-width: 30px;
+            }
+
+            .theme-icon {
+                font-size: 0.75rem;
+                width: 14px;
+            }
+
+            .toggle-switch {
+                width: 50px;
+                height: 28px;
+                border-radius: 14px;
+            }
+
+            .toggle-slider {
+                width: 20px;
+                height: 20px;
+                top: 2px;
+                left: 2px;
+            }
+
+            .toggle-switch.active .toggle-slider {
+                transform: translateX(24px);
+            }
+
+            .main-container {
+                padding-top: 70px;
+            }
+        }
+
+        .high-contrast {
+            --background-color: #000000;
+            --surface-color: #1a1a1a;
+            --surface-elevated: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-muted: #999999;
+            --border-color: #404040;
+            --border-focus: #60a5fa;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            padding: 0.5rem 0.75rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            width: 180px;
+            justify-content: space-between;
+            margin-left: auto;
+        }
+
+        .theme-toggle:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-1px);
+        }
+
+        .theme-toggle span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 45px;
+            height: 30px;
+            background: #e5e7eb;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #d1d5db;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(26px);
+        }
+
+        .theme-icon {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            width: 16px;
+            text-align: center;
+        }
+
+        .toggle-switch.active .theme-icon {
+            color: white;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="position-relative">
+                <div class="text-center">
+                    <h1><i class="fas fa-calculator"></i> Nigeria PAYE Calculator 2025</h1>
+                    <p>Calculate your monthly take-home pay with accurate tax deductions</p>
+                </div>
+                <div class="theme-toggle position-absolute" style="top: 0; right: 0;">
+                    <i class="fas fa-sun theme-icon"></i>
+                    <span>Light</span>
+                    <div class="toggle-switch" id="themeToggle" onclick="toggleTheme()">
+                        <div class="toggle-slider"></div>
+                    </div>
+                    <span>Dark</span>
+                    <i class="fas fa-moon theme-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <!-- Input Section -->
+            <div class="col-lg-5 col-md-6">
+                <div class="card input-section">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-edit"></i> Salary Details</h3>
+                        <p class="card-subtitle">Enter your salary information to calculate PAYE deductions</p>
+                    </div>
+                    
+                    <form id="payeForm">
+                        <!-- Monthly Gross Salary -->
+                        <div class="mb-3">
+                            <label for="monthlyGross" class="form-label">
+                                Monthly Gross Salary (₦) <i class="fas fa-info-circle info-tooltip" 
+                                title="Your total monthly salary before any deductions" 
+                                aria-label="Monthly gross salary information"></i>
+                            </label>
+                            <input type="number" class="form-control" id="monthlyGross" 
+                                   placeholder="e.g., 350000" required min="0" step="1000">
+                        </div>
+
+                        <!-- Pension Contribution -->
+                        <div class="mb-3">
+                            <label for="pensionPercent" class="form-label">
+                                Pension Contribution (%) <i class="fas fa-info-circle info-tooltip" 
+                                title="Employee portion of pension contribution (default 8%)" 
+                                aria-label="Pension contribution percentage information"></i>
+                            </label>
+                            <input type="number" class="form-control" id="pensionPercent" 
+                                   value="8" min="0" max="100" step="0.1">
+                        </div>
+
+                        <!-- NHF Contribution -->
+                        <div class="mb-3">
+                            <label for="nhfPercent" class="form-label">
+                                NHF Contribution (%) <i class="fas fa-info-circle info-tooltip" 
+                                title="National Housing Fund contribution (default 2.5%)" 
+                                aria-label="NHF contribution percentage information"></i>
+                            </label>
+                            <input type="number" class="form-control" id="nhfPercent" 
+                                   value="2.5" min="0" max="100" step="0.1">
+                        </div>
+
+                        <!-- NHIS Contribution -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                NHIS Contribution <i class="fas fa-info-circle info-tooltip" 
+                                title="National Health Insurance Scheme - choose flat amount or percentage" 
+                                aria-label="NHIS contribution information"></i>
+                            </label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="nhisType" 
+                                               id="nhisFlat" value="flat" checked>
+                                        <label class="form-check-label" for="nhisFlat">
+                                            Flat Amount (₦/year)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="nhisType" 
+                                               id="nhisPercent" value="percent">
+                                        <label class="form-check-label" for="nhisPercent">
+                                            Percentage (%)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="number" class="form-control mt-2" id="nhisValue" 
+                                   value="15000" min="0" step="1000">
+                        </div>
+
+                        <!-- Annual Summary Toggle -->
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="showAnnual">
+                                <label class="form-check-label" for="showAnnual">
+                                    Show Annual Summary
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 d-md-flex">
+                            <button type="submit" class="btn btn-primary me-md-2">
+                                <i class="fas fa-calculator"></i> Calculate
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="col-lg-5 col-md-6">
+                <div class="card results-section" id="resultsSection" style="display: none;">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-chart-line"></i> Calculation Results</h3>
+                        <p class="card-subtitle">Your monthly take-home pay breakdown</p>
+                    </div>
+                    
+                    <!-- At-a-glance Results -->
+                    <div class="mb-4">
+                        <div class="result-card mb-3">
+                            <div class="result-label">Monthly Gross</div>
+                            <div class="result-value" id="monthlyGrossResult">₦0</div>
+                            <div class="result-description">Before deductions</div>
+                        </div>
+                        <div class="result-card mb-3">
+                            <div class="result-label">Monthly Tax (PAYE)</div>
+                            <div class="result-value" id="monthlyTaxResult">₦0</div>
+                            <div class="result-description">Income tax</div>
+                        </div>
+                        <div class="result-card mb-3">
+                            <div class="result-label">Monthly Net</div>
+                            <div class="result-value" id="monthlyNetResult">₦0</div>
+                            <div class="result-description">Take-home pay</div>
+                        </div>
+                    </div>
+
+                    <!-- Copy Results Button -->
+                    <div class="text-center mb-3">
+                        <button class="copy-btn" onclick="copyResults()">
+                            <i class="fas fa-copy"></i> Copy Results
+                        </button>
+                    </div>
+
+                    <!-- Step-by-step Breakdown -->
+                  
+                </div>
+            </div>
+        </div>
+
+        <div class="breakdown-section" id="breakdownSection">
+            <h4><i class="fas fa-list-ol"></i> Step-by-Step Breakdown</h4>
+            <div id="breakdownContent"></div>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="card how-it-works">
+            <h4><i class="fas fa-question-circle"></i> How It Works</h4>
+            <p>
+                <strong>PAYE (Pay As You Earn)</strong> is a tax system where your employer deducts income tax from your salary each month. 
+                This calculator helps you understand exactly how much you'll take home after all statutory deductions.
+            </p>
+            <p>
+                <strong>Key Components:</strong>
+            </p>
+            <ul>
+                <li><strong>CRA (Consolidated Relief Allowance):</strong> Tax-free allowance = max(₦200,000, 1% of gross) + 20% of gross</li>
+                <li><strong>Pension:</strong> Employee contributes 8% of gross salary (default)</li>
+                <li><strong>NHF (National Housing Fund):</strong> 2.5% of gross salary (default)</li>
+                <li><strong>NHIS (National Health Insurance):</strong> ₦15,000/year or 1% of gross (your choice)</li>
+                <li><strong>Progressive Tax Bands:</strong> 0-800k (0%), 800k-2.4M (10%), 2.4M-5M (20%), 5M+ (25%)</li>
+            </ul>
+            <p>
+                <strong>Note:</strong> PAYE is deducted monthly by your employer. This tool simulates the monthly deduction 
+                and shows your take-home pay. For self-employed people, different rules apply.
+            </p>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let calculationResults = {};
+
+        // Back to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide back to top button based on scroll position
+        function toggleBackToTop() {
+            const backToTop = document.getElementById('backToTop');
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            
+            if (scrollPercent >= 30) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        }
+
+        // Toggle theme (light/dark mode)
+        function toggleTheme() {
+            const body = document.body;
+            const toggle = document.getElementById('themeToggle');
+            const lightText = document.querySelector('.theme-toggle span:first-of-type');
+            const darkText = document.querySelector('.theme-toggle span:last-of-type');
+            const sunIcon = document.querySelector('.fa-sun');
+            const moonIcon = document.querySelector('.fa-moon');
+            
+            body.classList.toggle('high-contrast');
+            toggle.classList.toggle('active');
+            
+            // Update text and icons
+            if (body.classList.contains('high-contrast')) {
+             //   lightText.textContent = 'Dark';
+              //  darkText.textContent = 'Light';
+                sunIcon.style.color = 'var(--text-muted)';
+                moonIcon.style.color = 'white';
+            } else {
+        //        lightText.textContent = 'Light';
+             //   darkText.textContent = 'Dark';
+                sunIcon.style.color = 'var(--primary-color)';
+                moonIcon.style.color = 'var(--text-muted)';
+            }
+        }
+
+        // Format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-NG', {
+                style: 'currency',
+                currency: 'NGN',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Calculate CRA (Consolidated Relief Allowance)
+        function calculateCRA(annualGross) {
+            const partA = Math.max(200000, 0.01 * annualGross);
+            const partB = 0.20 * annualGross;
+            const CRA = partA + partB;
+            return { partA, partB, total: CRA };
+        }
+
+        // Calculate progressive tax
+        function calculateProgressiveTax(taxableIncome) {
+            const bands = [
+                { min: 0, max: 800000, rate: 0.00, label: '0 - 800,000' },
+                { min: 800001, max: 2400000, rate: 0.10, label: '800,001 - 2,400,000' },
+                { min: 2400001, max: 5000000, rate: 0.20, label: '2,400,001 - 5,000,000' },
+                { min: 5000001, max: Infinity, rate: 0.25, label: 'Above 5,000,000' }
+            ];
+
+            let totalTax = 0;
+            const bandCalculations = [];
+
+            for (const band of bands) {
+                if (taxableIncome > band.min) {
+                    const taxableInBand = Math.min(taxableIncome - band.min, band.max - band.min);
+                    const taxInBand = taxableInBand * band.rate;
+                    totalTax += taxInBand;
+
+                    if (taxableInBand > 0) {
+                        bandCalculations.push({
+                            ...band,
+                            taxableAmount: taxableInBand,
+                            taxAmount: taxInBand
+                        });
+                    }
+                }
+            }
+
+            return { totalTax, bandCalculations };
+        }
+
+        // Main calculation function
+        function calculatePAYE() {
+            const monthlyGross = parseFloat(document.getElementById('monthlyGross').value) || 0;
+            const pensionPercent = parseFloat(document.getElementById('pensionPercent').value) || 0;
+            const nhfPercent = parseFloat(document.getElementById('nhfPercent').value) || 0;
+            const nhisType = document.querySelector('input[name="nhisType"]:checked').value;
+            const nhisValue = parseFloat(document.getElementById('nhisValue').value) || 0;
+
+            if (monthlyGross <= 0) {
+                alert('Please enter a valid monthly gross salary');
+                return;
+            }
+
+            // Validate percentages
+            if (pensionPercent < 0 || pensionPercent > 100) {
+                alert('Pension contribution must be between 0% and 100%');
+                return;
+            }
+
+            if (nhfPercent < 0 || nhfPercent > 100) {
+                alert('NHF contribution must be between 0% and 100%');
+                return;
+            }
+
+            if (nhisType === 'percent' && (nhisValue < 0 || nhisValue > 100)) {
+                alert('NHIS percentage must be between 0% and 100%');
+                return;
+            }
+
+            if (nhisValue < 0) {
+                alert('NHIS amount cannot be negative');
+                return;
+            }
+
+            // Step 1: Annualize gross
+            const annualGross = monthlyGross * 12;
+
+            // Step 2: Calculate CRA
+            const cra = calculateCRA(annualGross);
+
+            // Step 3: Calculate other deductions
+            const pension = (pensionPercent / 100) * annualGross;
+            const nhf = (nhfPercent / 100) * annualGross;
+            const nhis = nhisType === 'flat' ? nhisValue : (nhisValue / 100) * annualGross;
+
+            const totalDeductions = cra.total + pension + nhf + nhis;
+
+            // Step 4: Calculate taxable income
+            const taxableIncome = Math.max(0, annualGross - totalDeductions);
+
+            // Step 5: Calculate progressive tax
+            const taxCalculation = calculateProgressiveTax(taxableIncome);
+
+            // Step 6: Monthly breakdown
+            const monthlyTax = Math.max(0, taxCalculation.totalTax / 12); // Ensure tax is never negative
+            const monthlyPension = pension / 12;
+            const monthlyNHF = nhf / 12;
+            const monthlyNHIS = nhis / 12;
+            const monthlyNet = monthlyGross - monthlyTax - monthlyPension - monthlyNHF - monthlyNHIS;
+
+            // Store results
+            calculationResults = {
+                monthlyGross,
+                annualGross,
+                cra,
+                pension,
+                nhf,
+                nhis,
+                totalDeductions,
+                taxableIncome,
+                taxCalculation,
+                monthlyTax,
+                monthlyPension,
+                monthlyNHF,
+                monthlyNHIS,
+                monthlyNet,
+                pensionPercent,
+                nhfPercent,
+                nhisType,
+                nhisValue
+            };
+
+            // Display results
+            displayResults();
+        }
+
+        // Display results with animations
+        function displayResults() {
+            const resultsSection = document.getElementById('resultsSection');
+            resultsSection.style.display = 'block';
+            resultsSection.classList.add('fade-in');
+
+            // Animate result values
+            animateValue('monthlyGrossResult', 0, calculationResults.monthlyGross, 800);
+            animateValue('monthlyTaxResult', 0, calculationResults.monthlyTax, 1000);
+            animateValue('monthlyNetResult', 0, calculationResults.monthlyNet, 1200);
+
+            // Display breakdown
+            displayBreakdown();
+        }
+
+        // Animate number counting
+        function animateValue(elementId, start, end, duration) {
+            const element = document.getElementById(elementId);
+            const startTime = performance.now();
+            
+            function updateValue(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const current = start + (end - start) * progress;
+                
+                element.textContent = formatCurrency(current);
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateValue);
+                }
+            }
+            
+            requestAnimationFrame(updateValue);
+        }
+
+        // Display step-by-step breakdown
+        function displayBreakdown() {
+            const breakdownContent = document.getElementById('breakdownContent');
+            const results = calculationResults;
+            
+            let html = '';
+
+            // Step 1: Annual Gross
+            html += `
+                <div class="breakdown-step">
+                    <div class="breakdown-title">1. Annual Gross Salary</div>
+                    <div class="breakdown-formula">Annual Gross = Monthly Gross × 12 = ${formatCurrency(results.monthlyGross)} × 12 = ${formatCurrency(results.annualGross)}</div>
+                </div>
+            `;
+
+            // Step 2: CRA Calculation
+            html += `
+                <div class="breakdown-step">
+                    <div class="breakdown-title">2. Consolidated Relief Allowance (CRA)</div>
+                    <div class="breakdown-formula">
+                        Part A = max(₦200,000, 1% of gross) = max(₦200,000, ${formatCurrency(0.01 * results.annualGross)}) = ${formatCurrency(results.cra.partA)}<br>
+                        Part B = 20% of gross = 20% × ${formatCurrency(results.annualGross)} = ${formatCurrency(results.cra.partB)}<br>
+                        CRA = Part A + Part B = ${formatCurrency(results.cra.partA)} + ${formatCurrency(results.cra.partB)} = ${formatCurrency(results.cra.total)}
+                    </div>
+                </div>
+            `;
+
+            // Step 3: Other Deductions
+            html += `
+                <div class="breakdown-step">
+                    <div class="breakdown-title">3. Other Statutory Deductions</div>
+                    <div class="breakdown-formula">
+                        Pension (${results.pensionPercent}%) = ${results.pensionPercent}% × ${formatCurrency(results.annualGross)} = ${formatCurrency(results.pension)}<br>
+                        NHF (${results.nhfPercent}%) = ${results.nhfPercent}% × ${formatCurrency(results.annualGross)} = ${formatCurrency(results.nhf)}<br>
+                        NHIS (${results.nhisType === 'flat' ? 'flat' : results.nhisValue + '%'}) = ${formatCurrency(results.nhis)}<br>
+                        Total Deductions = ${formatCurrency(results.cra.total)} + ${formatCurrency(results.pension)} + ${formatCurrency(results.nhf)} + ${formatCurrency(results.nhis)} = ${formatCurrency(results.totalDeductions)}
+                    </div>
+                </div>
+            `;
+
+            // Step 4: Taxable Income
+            html += `
+                <div class="breakdown-step">
+                    <div class="breakdown-title">4. Taxable Income</div>
+                    <div class="breakdown-formula">
+                        Taxable Income = Annual Gross - Total Deductions = ${formatCurrency(results.annualGross)} - ${formatCurrency(results.totalDeductions)} = ${formatCurrency(results.taxableIncome)}
+                    </div>
+                </div>
+            `;
+
+            // Step 5: Progressive Tax Calculation
+            html += `
+                <div class="breakdown-step">
+                    <div class="breakdown-title">5. Progressive Income Tax</div>
+                    <div class="breakdown-formula">Taxable Income: ${formatCurrency(results.taxableIncome)}</div>
+            `;
+
+            results.taxCalculation.bandCalculations.forEach((band, index) => {
+                html += `
+                    <div class="tax-band">
+                        <div class="tax-band-title">Band ${index + 1}: ${band.label} (${(band.rate * 100)}%)</div>
+                        <div class="breakdown-formula">
+                            Amount in band: ${formatCurrency(band.taxableAmount)}<br>
+                            Tax: ${formatCurrency(band.taxableAmount)} × ${(band.rate * 100)}% = ${formatCurrency(band.taxAmount)}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    <div class="breakdown-formula">
+                        <strong>Total Annual Tax: ${formatCurrency(results.taxCalculation.totalTax)}</strong>
+                    </div>
+                </div>
+            `;
+
+            // Step 6: Monthly Breakdown
+            html += `
+                <div class="breakdown-step">
+                    <div class="breakdown-title">6. Monthly Breakdown</div>
+                    <div class="breakdown-formula">
+                        Monthly Tax (PAYE) = Annual Tax ÷ 12 = ${formatCurrency(results.taxCalculation.totalTax)} ÷ 12 = ${formatCurrency(results.monthlyTax)}<br>
+                        Monthly Pension = ${formatCurrency(results.pension)} ÷ 12 = ${formatCurrency(results.monthlyPension)}<br>
+                        Monthly NHF = ${formatCurrency(results.nhf)} ÷ 12 = ${formatCurrency(results.monthlyNHF)}<br>
+                        Monthly NHIS = ${formatCurrency(results.nhis)} ÷ 12 = ${formatCurrency(results.monthlyNHIS)}<br><br>
+                        <strong>Monthly Net = Monthly Gross - Monthly Tax - Monthly Pension - Monthly NHF - Monthly NHIS</strong><br>
+                        Monthly Net = ${formatCurrency(results.monthlyGross)} - ${formatCurrency(results.monthlyTax)} - ${formatCurrency(results.monthlyPension)} - ${formatCurrency(results.monthlyNHF)} - ${formatCurrency(results.monthlyNHIS)} = ${formatCurrency(results.monthlyNet)}
+                    </div>
+                </div>
+            `;
+
+            breakdownContent.innerHTML = html;
+        }
+
+        // Copy results to clipboard
+        function copyResults() {
+            const results = calculationResults;
+            const text = `
+Nigeria PAYE Calculator Results
+==============================
+
+Monthly Gross Salary: ${formatCurrency(results.monthlyGross)}
+Monthly Tax (PAYE): ${formatCurrency(results.monthlyTax)}
+Monthly Net Take-home: ${formatCurrency(results.monthlyNet)}
+
+Breakdown:
+- Annual Gross: ${formatCurrency(results.annualGross)}
+- CRA: ${formatCurrency(results.cra.total)}
+- Pension (${results.pensionPercent}%): ${formatCurrency(results.pension)}
+- NHF (${results.nhfPercent}%): ${formatCurrency(results.nhf)}
+- NHIS: ${formatCurrency(results.nhis)}
+- Taxable Income: ${formatCurrency(results.taxableIncome)}
+- Annual Tax: ${formatCurrency(results.taxCalculation.totalTax)}
+            `.trim();
+
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                btn.style.background = '#27ae60';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('payeForm').reset();
+            document.getElementById('resultsSection').style.display = 'none';
+            calculationResults = {};
+        }
+
+        // Handle NHIS type change
+        function handleNHISTypeChange() {
+            const nhisType = document.querySelector('input[name="nhisType"]:checked').value;
+            const nhisValue = document.getElementById('nhisValue');
+            
+            if (nhisType === 'flat') {
+                nhisValue.value = '15000';
+                nhisValue.placeholder = 'e.g., 15000';
+            } else {
+                nhisValue.value = '1';
+                nhisValue.placeholder = 'e.g., 1';
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Scroll event listener for back to top button
+            window.addEventListener('scroll', toggleBackToTop);
+            
+            // Form submission
+            document.getElementById('payeForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                calculatePAYE();
+            });
+
+            // NHIS type change
+            document.querySelectorAll('input[name="nhisType"]').forEach(radio => {
+                radio.addEventListener('change', handleNHISTypeChange);
+            });
+
+            // Input validation
+            document.getElementById('monthlyGross').addEventListener('input', function() {
+                if (this.value < 0) this.value = 0;
+            });
+
+            document.getElementById('pensionPercent').addEventListener('input', function() {
+                if (this.value < 0) this.value = 0;
+                if (this.value > 100) this.value = 100;
+            });
+
+            document.getElementById('nhfPercent').addEventListener('input', function() {
+                if (this.value < 0) this.value = 0;
+                if (this.value > 100) this.value = 100;
+            });
+
+            document.getElementById('nhisValue').addEventListener('input', function() {
+                if (this.value < 0) this.value = 0;
+                // If NHIS is in percentage mode, limit to 100%
+                const nhisType = document.querySelector('input[name="nhisType"]:checked').value;
+                if (nhisType === 'percent' && this.value > 100) this.value = 100;
+            });
+        });
+    </script>
+</body>
+</html>

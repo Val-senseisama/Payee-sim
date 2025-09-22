@@ -271,10 +271,57 @@
             color: var(--text-muted);
             margin-left: 0.5rem;
             font-size: 0.875rem;
+            transition: color 0.2s ease;
         }
 
-        .info-tooltip:hover {
+        .info-tooltip:hover,
+        .info-tooltip.active {
             color: var(--primary-color);
+        }
+
+        .tooltip-popup {
+            position: absolute;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            max-width: 250px;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            line-height: 1.4;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .tooltip-popup.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .tooltip-popup::before {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: var(--border-color);
+        }
+
+        .tooltip-popup::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: var(--surface-elevated);
+            margin-top: -1px;
         }
 
         .how-it-works {
@@ -592,7 +639,8 @@
                             <label for="monthlyGross" class="form-label">
                                 Monthly Gross Salary (₦) <i class="fas fa-info-circle info-tooltip" 
                                 title="Your total monthly salary before any deductions" 
-                                aria-label="Monthly gross salary information"></i>
+                                aria-label="Monthly gross salary information"
+                                onclick="toggleTooltip(this, 'Your total monthly salary before any deductions')"></i>
                             </label>
                             <input type="number" class="form-control" id="monthlyGross" 
                                    placeholder="e.g., 350000" required min="0" step="1000">
@@ -600,13 +648,34 @@
 
                         <!-- Pension Contribution -->
                         <div class="mb-3">
-                            <label for="pensionPercent" class="form-label">
-                                Pension Contribution (%) <i class="fas fa-info-circle info-tooltip" 
-                                title="Employee portion of pension contribution (default 8%)" 
-                                aria-label="Pension contribution percentage information"></i>
+                            <label class="form-label">
+                                Pension Contribution <i class="fas fa-info-circle info-tooltip" 
+                                title="Employee portion of pension contribution - choose percentage or flat amount" 
+                                aria-label="Pension contribution information"
+                                onclick="toggleTooltip(this, 'Employee portion of pension contribution - choose percentage or flat amount')"></i>
                             </label>
-                            <input type="number" class="form-control" id="pensionPercent" 
-                                   value="8" min="0" max="100" step="0.1">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="pensionType" 
+                                               id="pensionPercent" value="percent" checked>
+                                        <label class="form-check-label" for="pensionPercent">
+                                            Percentage (%)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="pensionType" 
+                                               id="pensionAmount" value="amount">
+                                        <label class="form-check-label" for="pensionAmount">
+                                            Flat Amount (₦)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="number" class="form-control mt-2" id="pensionValue" 
+                                   value="8" min="0" step="0.1">
                         </div>
 
                         <!-- NHF Contribution -->
@@ -614,10 +683,11 @@
                             <label for="nhfPercent" class="form-label">
                                 NHF Contribution (%) <i class="fas fa-info-circle info-tooltip" 
                                 title="National Housing Fund contribution (default 2.5%)" 
-                                aria-label="NHF contribution percentage information"></i>
+                                aria-label="NHF contribution percentage information"
+                                onclick="toggleTooltip(this, 'National Housing Fund contribution (default 2.5%)')"></i>
                             </label>
                             <input type="number" class="form-control" id="nhfPercent" 
-                                   value="2.5" min="0" max="100" step="0.1">
+                                   value="2.5" min="0" max="100" step="0.01">
                         </div>
 
                         <!-- NHIS Contribution -->
@@ -625,7 +695,8 @@
                             <label class="form-label">
                                 NHIS Contribution <i class="fas fa-info-circle info-tooltip" 
                                 title="National Health Insurance Scheme - choose flat amount or percentage" 
-                                aria-label="NHIS contribution information"></i>
+                                aria-label="NHIS contribution information"
+                                onclick="toggleTooltip(this, 'National Health Insurance Scheme - choose flat amount or percentage')"></i>
                             </label>
                             <div class="row">
                                 <div class="col-6">
@@ -648,7 +719,7 @@
                                 </div>
                             </div>
                             <input type="number" class="form-control mt-2" id="nhisValue" 
-                                   value="15000" min="0" step="1000">
+                                   value="15000" min="0"  step="0.01">
                         </div>
 
                         <!-- Annual Summary Toggle -->
@@ -759,6 +830,59 @@
     <script>
         // Global variables
         let calculationResults = {};
+        let currentTooltip = null;
+
+        // Tooltip functionality for mobile
+        function toggleTooltip(element, text) {
+            // Close any existing tooltip
+            if (currentTooltip) {
+                currentTooltip.remove();
+                currentTooltip = null;
+                document.querySelectorAll('.info-tooltip').forEach(icon => {
+                    icon.classList.remove('active');
+                });
+                return;
+            }
+
+            // Create tooltip popup
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip-popup';
+            tooltip.textContent = text;
+
+            // Position tooltip
+            const rect = element.getBoundingClientRect();
+            tooltip.style.left = (rect.left + rect.width / 2) + 'px';
+            tooltip.style.top = (rect.top - 10) + 'px';
+            tooltip.style.transform = 'translateX(-50%) translateY(-100%)';
+
+            // Add to page
+            document.body.appendChild(tooltip);
+            currentTooltip = tooltip;
+
+            // Show tooltip
+            setTimeout(() => {
+                tooltip.classList.add('show');
+            }, 10);
+
+            // Mark icon as active
+            element.classList.add('active');
+
+            // Close tooltip when clicking elsewhere
+            setTimeout(() => {
+                document.addEventListener('click', closeTooltipOnClick);
+            }, 100);
+        }
+
+        function closeTooltipOnClick(event) {
+            if (currentTooltip && !event.target.closest('.info-tooltip')) {
+                currentTooltip.remove();
+                currentTooltip = null;
+                document.querySelectorAll('.info-tooltip').forEach(icon => {
+                    icon.classList.remove('active');
+                });
+                document.removeEventListener('click', closeTooltipOnClick);
+            }
+        }
 
         // Back to top functionality
         function scrollToTop() {
@@ -858,7 +982,8 @@
         // Main calculation function
         function calculatePAYE() {
             const monthlyGross = parseFloat(document.getElementById('monthlyGross').value) || 0;
-            const pensionPercent = parseFloat(document.getElementById('pensionPercent').value) || 0;
+            const pensionType = document.querySelector('input[name="pensionType"]:checked').value;
+            const pensionValue = parseFloat(document.getElementById('pensionValue').value) || 0;
             const nhfPercent = parseFloat(document.getElementById('nhfPercent').value) || 0;
             const nhisType = document.querySelector('input[name="nhisType"]:checked').value;
             const nhisValue = parseFloat(document.getElementById('nhisValue').value) || 0;
@@ -868,9 +993,13 @@
                 return;
             }
 
-            // Validate percentages
-            if (pensionPercent < 0 || pensionPercent > 100) {
-                alert('Pension contribution must be between 0% and 100%');
+            // Validate pension contribution
+            if (pensionType === 'percent' && (pensionValue < 0 || pensionValue > 100)) {
+                alert('Pension percentage must be between 0% and 100%');
+                return;
+            }
+            if (pensionType === 'amount' && pensionValue < 0) {
+                alert('Pension amount cannot be negative');
                 return;
             }
 
@@ -896,7 +1025,7 @@
             const cra = calculateCRA(annualGross);
 
             // Step 3: Calculate other deductions
-            const pension = (pensionPercent / 100) * annualGross;
+            const pension = pensionType === 'percent' ? (pensionValue / 100) * annualGross : pensionValue * 12;
             const nhf = (nhfPercent / 100) * annualGross;
             const nhis = nhisType === 'flat' ? nhisValue : (nhisValue / 100) * annualGross;
 
@@ -931,7 +1060,8 @@
                 monthlyNHF,
                 monthlyNHIS,
                 monthlyNet,
-                pensionPercent,
+                pensionType,
+                pensionValue,
                 nhfPercent,
                 nhisType,
                 nhisValue
@@ -1004,11 +1134,15 @@
             `;
 
             // Step 3: Other Deductions
+            const pensionLabel = results.pensionType === 'percent' ? 
+                `Pension (${results.pensionValue}%) = ${results.pensionValue}% × ${formatCurrency(results.annualGross)} = ${formatCurrency(results.pension)}` :
+                `Pension (₦${formatCurrency(results.pensionValue)}/month) = ${formatCurrency(results.pensionValue)} × 12 = ${formatCurrency(results.pension)}`;
+            
             html += `
                 <div class="breakdown-step">
                     <div class="breakdown-title">3. Other Statutory Deductions</div>
                     <div class="breakdown-formula">
-                        Pension (${results.pensionPercent}%) = ${results.pensionPercent}% × ${formatCurrency(results.annualGross)} = ${formatCurrency(results.pension)}<br>
+                        ${pensionLabel}<br>
                         NHF (${results.nhfPercent}%) = ${results.nhfPercent}% × ${formatCurrency(results.annualGross)} = ${formatCurrency(results.nhf)}<br>
                         NHIS (${results.nhisType === 'flat' ? 'flat' : results.nhisValue + '%'}) = ${formatCurrency(results.nhis)}<br>
                         Total Deductions = ${formatCurrency(results.cra.total)} + ${formatCurrency(results.pension)} + ${formatCurrency(results.nhf)} + ${formatCurrency(results.nhis)} = ${formatCurrency(results.totalDeductions)}
@@ -1118,9 +1252,31 @@ Breakdown:
             if (nhisType === 'flat') {
                 nhisValue.value = '15000';
                 nhisValue.placeholder = 'e.g., 15000';
+           //     nhisValue.step = '1000';
+                nhisValue.max = '';
             } else {
                 nhisValue.value = '1';
                 nhisValue.placeholder = 'e.g., 1';
+             //   nhisValue.step = '0.1';
+                nhisValue.max = '100';
+            }
+        }
+
+        // Handle pension type change
+        function handlePensionTypeChange() {
+            const pensionType = document.querySelector('input[name="pensionType"]:checked').value;
+            const pensionValue = document.getElementById('pensionValue');
+            
+            if (pensionType === 'percent') {
+                pensionValue.value = '8';
+                pensionValue.placeholder = 'e.g., 8';
+                pensionValue.max = '100';
+                pensionValue.step = '0.1';
+            } else {
+                pensionValue.value = '28000';
+                pensionValue.placeholder = 'e.g., 28000';
+                pensionValue.max = '';
+                pensionValue.step = '1000';
             }
         }
 
@@ -1140,14 +1296,20 @@ Breakdown:
                 radio.addEventListener('change', handleNHISTypeChange);
             });
 
+            // Pension type change
+            document.querySelectorAll('input[name="pensionType"]').forEach(radio => {
+                radio.addEventListener('change', handlePensionTypeChange);
+            });
+
             // Input validation
             document.getElementById('monthlyGross').addEventListener('input', function() {
                 if (this.value < 0) this.value = 0;
             });
 
-            document.getElementById('pensionPercent').addEventListener('input', function() {
+            document.getElementById('pensionValue').addEventListener('input', function() {
                 if (this.value < 0) this.value = 0;
-                if (this.value > 100) this.value = 100;
+                const pensionType = document.querySelector('input[name="pensionType"]:checked').value;
+                if (pensionType === 'percent' && this.value > 100) this.value = 100;
             });
 
             document.getElementById('nhfPercent').addEventListener('input', function() {
@@ -1160,6 +1322,13 @@ Breakdown:
                 // If NHIS is in percentage mode, limit to 100%
                 const nhisType = document.querySelector('input[name="nhisType"]:checked').value;
                 if (nhisType === 'percent' && this.value > 100) this.value = 100;
+            });
+
+            // Handle NHIS input step buttons
+            document.getElementById('nhisValue').addEventListener('change', function() {
+                const nhisType = document.querySelector('input[name="nhisType"]:checked').value;
+                if (nhisType === 'percent' && this.value > 100) this.value = 100;
+                if (this.value < 0) this.value = 0;
             });
         });
     </script>
